@@ -777,7 +777,9 @@ Ensure that you replace the placeholder with a unique value for each request. Th
 :::
 
 :::tip Limitations in SPA deployments
-The CSP specification requires generating a unique nonce for each HTTP response. In a pure SPA, client-side navigations do not reload the HTML document, so the nonce is not rotated automatically after the initial load. This is fine per the spec, but you must propagate the current document’s nonce to any scripts created at runtime, or use `strict-dynamic` from a trusted bootstrap script. If you rely on per-navigation rotation or need policy changes between routes, serve a fresh HTML response (SSR/MPA).
+When deploying as a Single Page Application (SPA), note that the nonce value is only set in the initial HTML. Client-side navigations do not reload the HTML document, so the nonce will not be rotated automatically.
+
+If you require stricter guarantees or per-navigation nonce rotation, consider using SSR or serving fresh HTML responses. For general guidance on CSP best practices, see [this article](https://web.dev/articles/strict-csp).
 :::
 
 ### [`data:`](<https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#scheme-source:~:text=schemes%20(not%20recommended).-,data%3A,-Allows%20data%3A>)
